@@ -5,8 +5,8 @@ A modern, production-focused personal portfolio website for Bilal Ahmed, showcas
 ## Featured Work
 
 - **KSTS** — Multi-company bus booking and marketplace platform.
-- **AutoSEO** — AI-powered SEO and marketing automation SaaS.
-- **UAIOS** — Universal AI Business OS architecture and business automation platform.
+- **AIBISORA** — AI-powered SEO and marketing automation SaaS.
+- **UAIBOS** — Universal AI Business OS architecture and business automation platform.
 
 Project descriptions intentionally distinguish current capabilities from roadmap items. No fabricated clients, testimonials, revenue, traffic, user counts, or performance metrics are presented.
 

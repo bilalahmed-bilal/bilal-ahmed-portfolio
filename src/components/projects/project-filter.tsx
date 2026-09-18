@@ -51,14 +51,15 @@ export function ProjectFilter() {
           >
             <div className="relative aspect-[16/8] overflow-hidden border-b bg-grid">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-foreground/5" />
-              <div className="absolute left-6 top-6 rounded-full border bg-background/80 px-3 py-1 text-xs font-semibold backdrop-blur">
-                {project.status}
-              </div>
               <div className="absolute bottom-6 left-6">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
                   {project.type}
                 </p>
                 <h2 className="mt-1 text-4xl font-black tracking-tight">{project.name}</h2>
+              </div>
+
+              <div className="absolute left-6 top-6 z-30 rounded-full border bg-background/80 px-3 py-1 text-xs font-semibold backdrop-blur">
+                {project.status}
               </div>
             </div>
 
@@ -85,13 +86,27 @@ export function ProjectFilter() {
                 ))}
               </div>
 
-              <Link
-                href={`/projects/${project.slug}`}
-                className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary"
-              >
-                View Case Study
-                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    View Live Site
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                )}
+
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="inline-flex items-center gap-2 text-sm font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  View Case Study
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </article>
         ))}

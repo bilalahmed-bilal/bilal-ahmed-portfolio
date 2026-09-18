@@ -3,6 +3,7 @@ import { ArrowRight, BrainCircuit, Code2, Database, ShieldCheck } from "lucide-r
 import { StructuredData } from "@/components/seo/structured-data";
 
 import type { Metadata } from "next";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "About — Bilal Ahmed",
@@ -51,6 +52,7 @@ export default function AboutPage() {
           },
         }}
       />
+      <Reveal>
       <section className="border-b bg-grid">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">About</p>
@@ -64,7 +66,9 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
           <article className="rounded-2xl border bg-card p-7 sm:p-9">
@@ -113,7 +117,9 @@ export default function AboutPage() {
           </aside>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="border-y bg-muted/30">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -135,7 +141,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <h2 className="text-3xl font-black sm:text-4xl">
           Have a product that needs a technical partner?
@@ -151,6 +159,7 @@ export default function AboutPage() {
           Start a Conversation <ArrowRight className="size-4" />
         </Link>
       </section>
+      </Reveal>
     </main>
   );
 }

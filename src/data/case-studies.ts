@@ -75,11 +75,11 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "autoseo",
     eyebrow: "AI · SEO · Automation",
-    title: "AutoSEO — AI SEO & Marketing Automation",
+    title: "AIBISORA — AI SEO & Marketing Automation SaaS",
     summary:
-      "An AI-powered SEO and marketing automation product focused on repeatable analysis, content workflows, technical SEO, and operational automation.",
+      "A live private/invite-only AI SEO and marketing automation product focused on repeatable analysis, content workflows, technical SEO, and operational automation.",
     overview:
-      "AutoSEO is being designed to reduce repetitive SEO work by combining structured analysis, AI-assisted workflows, and automation-oriented product flows in one web application.",
+      "AIBISORA is a live private/invite-only web application combining structured SEO analysis, AI-assisted workflows, and automation-oriented product flows.",
     problem: [
       "SEO work often involves repetitive audits, content decisions, analysis, and follow-up actions.",
       "Teams need structured information instead of isolated AI outputs.",
@@ -118,7 +118,7 @@ export const caseStudies: CaseStudy[] = [
       "Keeping SEO logic structured and explainable rather than relying on opaque generation.",
       "Designing for future integrations without coupling the application to a single provider.",
     ],
-    status: "In progress",
+    status: "Live",
     highlights: [
       "AI-assisted workflows",
       "Technical SEO focus",
@@ -129,11 +129,11 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "uaios",
     eyebrow: "AI · SaaS · Business Architecture",
-    title: "UAIOS — Universal AI Business OS",
+    title: "UAIBOS — Universal AI Business Operating System",
     summary:
       "A modular foundation for an AI-enabled business operating system, focused on business modules, permissions, structured data, and extensible workflows.",
     overview:
-      "UAIOS is an architecture-led product concept. The current work focuses on establishing a reliable business-system foundation that can support multiple modules and AI-assisted workflows without prematurely locking the product into one narrow use case.",
+      "UAIBOS is an architecture-led product concept. The current work focuses on establishing a reliable business-system foundation that can support multiple modules and AI-assisted workflows without prematurely locking the product into one narrow use case.",
     problem: [
       "Businesses often operate across disconnected tools, workflows, and datasets.",
       "Adding AI to fragmented systems can create more complexity instead of reducing it.",

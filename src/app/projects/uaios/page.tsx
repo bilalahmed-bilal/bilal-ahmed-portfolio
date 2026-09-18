@@ -5,15 +5,15 @@ import { CaseStudyPage } from "@/components/projects/case-study";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "UAIOS Case Study | Universal AI Business OS",
+    title: "UAIBOS Case Study | Universal AI Business Operating System",
     description:
-      "UAIOS is an architecture-led Universal AI Business OS foundation focused on modular business systems, permissions, structured data, and AI-assisted workflows.",
+      "UAIBOS is an architecture-led Universal AI Business Operating System foundation focused on modular business systems, permissions, structured data, and AI-assisted workflows.",
     alternates: { canonical: "/projects/uaios" },
     openGraph: {
       images: ["/projects/uaios/opengraph-image"],
-      title: "UAIOS Case Study | Universal AI Business OS",
+      title: "UAIBOS Case Study | Universal AI Business Operating System",
       description:
-        "UAIOS is an architecture-led Universal AI Business OS foundation focused on modular business systems, permissions, structured data, and AI-assisted workflows.",
+        "UAIBOS is an architecture-led Universal AI Business Operating System foundation focused on modular business systems, permissions, structured data, and AI-assisted workflows.",
       url: "/projects/uaios",
       type: "article",
     },

@@ -50,7 +50,7 @@ Supporting routes include the sitemap, robots metadata, manifest, Open Graph ima
 
 ## Content Integrity
 
-KSTS, AutoSEO, and UAIOS are presented as portfolio projects. Implemented/current capabilities must not be mixed with planned roadmap features. UAIOS roadmap items are explicitly separated from current capabilities.
+KSTS, AIBISORA, and UAIBOS are presented as portfolio projects. Implemented/current capabilities must not be mixed with planned roadmap features. UAIBOS roadmap items are explicitly separated from current capabilities.
 
 ## Extension Strategy
 

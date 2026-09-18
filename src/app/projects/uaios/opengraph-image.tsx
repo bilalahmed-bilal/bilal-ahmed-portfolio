@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "UAIOS Case Study | Universal AI Business OS";
+export const alt = "UAIBOS Case Study | Universal AI Business Operating System";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
           BILAL AHMED · CASE STUDY
         </div>
         <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.08 }}>
-          UAIOS Case Study | Universal AI Business OS
+          UAIBOS Case Study | Universal AI Business Operating System
         </div>
       </div>
     ),

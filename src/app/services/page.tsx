@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import type { Metadata } from "next";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Full-Stack Development & SaaS Services",
@@ -67,6 +68,7 @@ const services: ReadonlyArray<readonly [string, string, typeof Code2]> = [
 export default function ServicesPage() {
   return (
     <main id="main-content">
+      <Reveal>
       <section className="border-b bg-grid">
         <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Services</p>
@@ -79,7 +81,9 @@ export default function ServicesPage() {
           </p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-2">
           {services.map(([title, text, Icon]) => (
@@ -93,7 +97,9 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="border-y bg-muted/30">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-black sm:text-4xl">Not sure which service you need?</h2>
@@ -108,6 +114,7 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
+      </Reveal>
     </main>
   );
 }

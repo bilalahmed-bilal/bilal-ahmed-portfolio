@@ -5,15 +5,15 @@ import { CaseStudyPage } from "@/components/projects/case-study";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "AutoSEO Case Study | AI SEO & Marketing Automation",
+    title: "AIBISORA Case Study | AI SEO & Marketing Automation SaaS",
     description:
-      "AutoSEO is an AI-powered SEO and marketing automation product focused on technical SEO, analysis, content workflows, and repeatable operations.",
+      "AIBISORA is an AI-powered SEO and marketing automation SaaS focused on technical SEO, analysis, content workflows, and repeatable operations.",
     alternates: { canonical: "/projects/autoseo" },
     openGraph: {
       images: ["/projects/autoseo/opengraph-image"],
-      title: "AutoSEO Case Study | AI SEO & Marketing Automation",
+      title: "AIBISORA Case Study | AI SEO & Marketing Automation SaaS",
       description:
-        "AutoSEO is an AI-powered SEO and marketing automation product focused on technical SEO, analysis, content workflows, and repeatable operations.",
+        "AIBISORA is an AI-powered SEO and marketing automation SaaS focused on technical SEO, analysis, content workflows, and repeatable operations.",
       url: "/projects/autoseo",
       type: "article",
     },

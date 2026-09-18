@@ -2,6 +2,7 @@ import { ProjectFilter } from "@/components/projects/project-filter";
 import { StructuredData } from "@/components/seo/structured-data";
 
 import type { Metadata } from "next";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Projects | SaaS, AI & Business Systems",
@@ -29,18 +30,19 @@ export default function ProjectsPage() {
             {
               "@type": "ListItem",
               position: 2,
-              name: "AutoSEO",
+              name: "AIBISORA",
               url: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/projects/autoseo`,
             },
             {
               "@type": "ListItem",
               position: 3,
-              name: "UAIOS",
+              name: "UAIBOS",
               url: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/projects/uaios`,
             },
           ],
         }}
       />
+      <Reveal>
       <section className="relative overflow-hidden border-b bg-grid">
         <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
@@ -55,10 +57,13 @@ export default function ProjectsPage() {
           </p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <ProjectFilter />
       </section>
+      </Reveal>
     </main>
   );
 }

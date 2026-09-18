@@ -11,6 +11,7 @@ import {
 import type { CaseStudy } from "@/data/case-studies";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { StructuredData } from "@/components/seo/structured-data";
+import { Reveal } from "@/components/ui/reveal";
 
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
@@ -26,6 +27,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           keywords: study.technologies.join(", "),
         }}
       />
+      <Reveal>
       <section className="relative overflow-hidden border-b bg-grid">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <Breadcrumbs
@@ -62,7 +64,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
           <Block icon={<Target className="size-5" />} title="Overview">
@@ -160,6 +164,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </Link>
         </div>
       </section>
+      </Reveal>
     </main>
   );
 }

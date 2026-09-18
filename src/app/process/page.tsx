@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 
 import { developmentProcess } from "@/data/site";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Development Process | From Idea to Production",
@@ -24,6 +25,7 @@ const principles = [
 export default function ProcessPage() {
   return (
     <main id="main-content">
+      <Reveal>
       <section className="border-b bg-grid">
         <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Process</p>
@@ -38,7 +40,9 @@ export default function ProcessPage() {
           </p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="space-y-4">
           {developmentProcess.map(([number, title, text]) => (
@@ -55,7 +59,9 @@ export default function ProcessPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="border-y bg-muted/30">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <h2 className="text-center text-3xl font-black">Working principles</h2>
@@ -73,7 +79,9 @@ export default function ProcessPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <h2 className="text-3xl font-black">Ready to define the first milestone?</h2>
 
@@ -84,6 +92,7 @@ export default function ProcessPage() {
           Start a Conversation <ArrowRight className="size-4" />
         </Link>
       </section>
+      </Reveal>
     </main>
   );
 }

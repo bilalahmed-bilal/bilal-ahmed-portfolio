@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "AutoSEO Case Study | AI SEO & Marketing Automation";
+export const alt = "AIBISORA Case Study | AI SEO & Marketing Automation SaaS";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
           BILAL AHMED · CASE STUDY
         </div>
         <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.08 }}>
-          AutoSEO Case Study | AI SEO & Marketing Automation
+          AIBISORA Case Study | AI SEO & Marketing Automation SaaS
         </div>
       </div>
     ),

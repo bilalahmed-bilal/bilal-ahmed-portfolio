@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import type { Metadata } from "next";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Skills | Next.js, React, TypeScript & SaaS",
@@ -69,6 +70,7 @@ const groups: ReadonlyArray<readonly [string, readonly string[]]> = [
 export default function SkillsPage() {
   return (
     <main id="main-content">
+      <Reveal>
       <section className="border-b bg-grid">
         <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Skills</p>
@@ -81,7 +83,9 @@ export default function SkillsPage() {
           </p>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-2">
           {groups.map(([title, skills]) => (
@@ -101,7 +105,9 @@ export default function SkillsPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="mx-auto max-w-4xl px-4 pb-20 text-center sm:px-6 lg:px-8">
         <h2 className="text-3xl font-black">Need a specific stack or integration?</h2>
         <p className="mt-4 text-muted-foreground">
@@ -114,6 +120,7 @@ export default function SkillsPage() {
           Talk About the Project <ArrowRight className="size-4" />
         </Link>
       </section>
+      </Reveal>
     </main>
   );
 }

@@ -8,4 +8,7 @@ out/
 *.log
 .DS_Store
 coverage/
+tsconfig.tsbuildinfosrc/components/projects/project-live-preview.tsx
+/src/components/projects/project-live-preview.tsx
+/src/components/projects/project-live-preview.tsx
 tsconfig.tsbuildinfo
