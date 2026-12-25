@@ -79,6 +79,13 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Bilal Ahmed. All rights reserved.</p>
 
+          <p>
+            Founder of{" "}
+            <a href="https://webs.kstts.com/" className="footer-link underline underline-offset-4">
+              KSTTS Digital Solutions
+            </a>
+          </p>
+
           <div className="flex gap-4">
             <Link href="/privacy" className="footer-link">
               Privacy

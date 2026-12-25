@@ -70,6 +70,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   name: "Bilal Ahmed",
                   jobTitle: "Full-Stack Developer & SaaS Builder",
                   url: siteUrl,
+                  worksFor: {
+                    "@type": "Organization",
+                    "@id": "https://webs.kstts.com/#organization",
+                    name: "KSTTS Digital Solutions",
+                    url: "https://webs.kstts.com/",
+                  },
                   ...(process.env.NEXT_PUBLIC_GITHUB_URL ||
                   process.env.NEXT_PUBLIC_LINKEDIN_URL ||
                   process.env.NEXT_PUBLIC_UPWORK_URL

@@ -90,6 +90,17 @@ export default function AboutPage() {
                 I prefer clear architecture, reusable components, structured data, and incremental
                 delivery over unnecessary complexity.
               </p>
+              <p>
+                I am also the founder of{" "}
+                <a
+                  href="https://webs.kstts.com/"
+                  className="font-semibold text-primary underline underline-offset-4"
+                >
+                  KSTTS Digital Solutions
+                </a>
+                , a studio in Pakistan that builds websites, business software, mobile apps, and AI
+                automation for businesses.
+              </p>
             </div>
           </article>
 
