@@ -50,7 +50,7 @@ Supporting routes include the sitemap, robots metadata, manifest, Open Graph ima
 
 ## Content Integrity
 
-KSTS, AIBISORA, and UAIBOS are presented as portfolio projects. Implemented/current capabilities must not be mixed with planned roadmap features. UAIBOS roadmap items are explicitly separated from current capabilities.
+Every project shows its real status: Live, Paused, In Progress, Prototype or Foundation. Screenshots are taken from the real applications, and sample data is labelled as sample data. Implemented/current capabilities must not be mixed with planned roadmap features. UAIBOS roadmap items are explicitly separated from current capabilities.
 
 ## Extension Strategy
 

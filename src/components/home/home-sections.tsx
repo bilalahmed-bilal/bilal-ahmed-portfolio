@@ -1,257 +1,163 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { site, services, stack, developmentProcess } from "@/data/site";
-import { portfolioProjects } from "@/data/projects";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ProjectFrame } from "@/components/projects/project-frame";
+import { StatusBadge } from "@/components/projects/status-badge";
+import { Button } from "@/components/ui/button";
+import { portfolioProjects, type Project } from "@/data/projects";
+import { services, site, skillGroups } from "@/data/site";
+
+const featured = portfolioProjects.slice(0, 3);
+const more = portfolioProjects.slice(3, 6);
+
+function imageOf(slug: string) {
+  return portfolioProjects.find((project) => project.slug === slug)?.image;
+}
 
 export function HomePage() {
   return (
     <main id="main-content">
       <Hero />
-      <StackStrip />
-      <Build />
-      <FeaturedProjects />
-      <AiAutomation />
-      <Process />
-      <WhyMe />
+      <FeaturedWork />
+      <MoreWork />
+      <WhatIBuild />
+      <Studio />
+      <Stack />
       <FinalCta />
     </main>
   );
 }
 
-function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
-  return (
-    <div className="mx-auto mb-12 max-w-3xl text-center">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-        {eyebrow}
-      </p>
-      <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      <p className="mt-4 text-base leading-7 text-muted-foreground">{text}</p>
-    </div>
-  );
-}
-
 function Hero() {
+  const back = imageOf("autoseo");
+  const front = imageOf("kstts");
+
   return (
-    <section className="relative overflow-hidden border-b">
-      <div className="absolute inset-0 -z-10 bg-grid opacity-50" />
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-        <div className="max-w-4xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background/80 px-4 py-2 text-sm backdrop-blur">
-            <span className="size-2 rounded-full bg-primary" />
-            {site.availability}
-          </div>
-
-          <h1 className="text-balance text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
-            {site.name}
-            <span className="block bg-gradient-to-r from-primary to-foreground bg-clip-text text-transparent">
-              Full-Stack Developer & SaaS Builder
-            </span>
-          </h1>
-
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
-            {site.intro} I turn complex business requirements into clean, useful, scalable products.
+    <section className="page-hero overflow-hidden">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:px-8 lg:py-24">
+        <div>
+          <p className="text-base font-medium text-[var(--muted-strong)]">
+            Bilal Ahmed, full-stack developer and founder of KSTTS
           </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/contact"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5"
-            >
-              Let&apos;s Build <ArrowRight className="size-4" />
-            </Link>
-
-            <Link
-              href="/projects"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border bg-background px-6 font-semibold transition hover:bg-muted"
-            >
-              View My Work
-            </Link>
+          <h1 className="mt-4 text-balance text-[2.6rem] font-bold leading-[1.04] sm:text-6xl xl:text-7xl">
+            I build software for the way businesses work.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">{site.intro}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="/projects" size="lg">
+              See my work <ArrowRight className="size-4" aria-hidden="true" />
+            </Button>
+            <Button href="/contact" size="lg" variant="outline">
+              Discuss a project
+            </Button>
           </div>
         </div>
 
-        <div className="mt-16 grid gap-4 sm:grid-cols-3">
-          {[
-            ["SaaS", "Business platforms"],
-            ["AI", "Intelligent workflows"],
-            ["Automation", "Connected operations"],
-          ].map(([label, text]) => (
-            <div key={label} className="rounded-2xl border bg-background/75 p-5 backdrop-blur">
-              <p className="text-xl font-bold">{label}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-            </div>
-          ))}
+        <div className="hero-shots">
+          {back && (
+            <ProjectFrame
+              image={back}
+              sizes="(max-width: 1023px) 80vw, 520px"
+              className="hero-shot-back"
+              eager
+            />
+          )}
+          {front && (
+            <ProjectFrame
+              image={front}
+              sizes="(max-width: 1023px) 80vw, 560px"
+              className="hero-shot-front"
+              eager
+            />
+          )}
         </div>
       </div>
     </section>
   );
 }
 
-function StackStrip() {
+function FeaturedWork() {
   return (
-    <section className="border-b">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-3 px-4 py-7 text-sm font-medium text-muted-foreground sm:px-6 lg:px-8">
-        {stack.map((item) => (
-          <span key={item}>{item}</span>
+    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <h2 className="max-w-3xl text-balance text-3xl font-bold sm:text-5xl">
+        Three products I designed and built
+      </h2>
+      <div className="mt-14 space-y-20 sm:space-y-28">
+        {featured.map((project, index) => (
+          <FeaturedProject key={project.slug} project={project} flip={index % 2 === 1} />
         ))}
       </div>
     </section>
   );
 }
 
-function Build() {
+function FeaturedProject({ project, flip }: { project: Project; flip: boolean }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <SectionTitle
-        eyebrow="What I Build"
-        title="Products built around real business problems."
-        text="From a booking operation to an AI-enabled SaaS workflow, I focus on useful systems rather than technology for its own sake."
-      />
-
-      <Reveal>
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => {
-            const Icon = service.icon;
-
-            return (
-              <article
-                key={service.title}
-                className="group rounded-2xl border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
-              >
-                <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="size-5" />
-                </div>
-
-                <h3 className="text-lg font-bold">{service.title}</h3>
-
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{service.text}</p>
-              </article>
-            );
-          })}
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-function FeaturedProjects() {
-  return (
-    <section className="border-y bg-muted/30">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
-          eyebrow="Selected Work"
-          title="A portfolio backed by real product work."
-          text="Three products demonstrate different sides of my engineering approach: marketplace operations, AI automation, and business-system architecture."
-        />
-
-        <Reveal>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {portfolioProjects.slice(0, 3).map((project) => (
-              <article
-                key={project.slug}
-                className="flex flex-col rounded-2xl border bg-background p-6"
-              >
-                <div className="mb-5 flex items-center justify-between gap-4">
-                  <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                    {project.type}
-                  </span>
-
-                  <span className="text-sm text-muted-foreground">{project.name}</span>
-                </div>
-
-                <h3 className="text-2xl font-bold">{project.name}</h3>
-
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">
-                  {project.description}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md border px-2.5 py-1 text-xs text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary"
-                >
-                  View Case Study <ArrowRight className="size-4" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+    <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+        {project.image && (
+          <ProjectFrame image={project.image} sizes="(max-width: 1023px) 94vw, 720px" />
+        )}
       </div>
-    </section>
+      <div className="lg:col-span-5">
+        <StatusBadge status={project.status} />
+        <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{project.name}</h3>
+        <p className="mt-4 leading-7 text-muted-foreground">{project.description}</p>
+        <ul className="mt-5 space-y-2 border-l-2 border-[var(--accent)] pl-4 text-sm font-medium leading-6">
+          {project.highlights.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <ProjectLinks project={project} />
+      </div>
+    </article>
   );
 }
 
-function AiAutomation() {
+function ProjectLinks({ project }: { project: Project }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="rounded-3xl border bg-card p-7 sm:p-10 lg:p-14">
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-              AI & Automation
-            </p>
+    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
+      <Link href={`/projects/${project.slug}`} className="text-link">
+        Read the case study
+        <span className="sr-only">: {project.name}</span>
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </Link>
+      {project.liveUrl && (
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+          Visit the site
+          <span className="sr-only">: {project.name}</span>
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
+      )}
+    </div>
+  );
+}
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              AI should improve the workflow, not complicate it.
-            </h2>
-
-            <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
-              I use AI where it creates practical value: content operations, analysis,
-              recommendations, workflow assistance, search, and business automation.
-            </p>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              "AI-powered workflows",
-              "API integrations",
-              "Data-driven dashboards",
-              "Automation pipelines",
-            ].map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-3 rounded-xl border p-4 text-sm font-medium"
-              >
-                <CheckCircle2 className="size-4 shrink-0 text-primary" />
-                {item}
+function MoreWork() {
+  return (
+    <section className="border-y bg-[var(--surface-subtle)]">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-3xl font-bold sm:text-4xl">On the workbench</h2>
+          <Link href="/projects" className="text-link">
+            All projects <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          {more.map((project) => (
+            <article key={project.slug}>
+              {project.image && (
+                <ProjectFrame image={project.image} sizes="(max-width: 767px) 94vw, 400px" />
+              )}
+              <div className="mt-5">
+                <StatusBadge status={project.status} />
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Process() {
-  return (
-    <section className="border-y bg-muted/30">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
-          eyebrow="Development Process"
-          title="Structured delivery from idea to production."
-          text="A clear process reduces surprises and keeps technical decisions aligned with the business goal."
-        />
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {developmentProcess.map(([number, title, text]) => (
-            <div key={number} className="rounded-2xl border bg-background p-5">
-              <span className="text-sm font-bold text-primary">{number}</span>
-
-              <h3 className="mt-3 font-bold">{title}</h3>
-
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
-            </div>
+              <h3 className="mt-2 text-xl font-bold">
+                <Link href={`/projects/${project.slug}`} className="hover:text-primary">
+                  {project.name}
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.description}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -259,24 +165,80 @@ function Process() {
   );
 }
 
-function WhyMe() {
+function WhatIBuild() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <SectionTitle
-        eyebrow="Why Work With Me"
-        title="Engineering with business context."
-        text="I care about the complete product: usability, architecture, data, integrations, maintainability, and the next stage of growth."
-      />
+    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.4fr]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="text-balance text-3xl font-bold sm:text-5xl">What I can build for you</h2>
+          <p className="mt-5 max-w-md leading-7 text-muted-foreground">
+            From a first website to a platform with many companies on it. I plan the data, write the
+            code and stay until it is live.
+          </p>
+          <Link href="/services" className="text-link mt-6">
+            Services in detail <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <dl className="divide-y border-y">
+          {services.slice(0, 6).map(({ title, text, icon: Icon }) => (
+            <div key={title} className="grid gap-2 py-6 sm:grid-cols-[17rem_1fr] sm:gap-6">
+              <dt className="flex items-center gap-3 text-lg font-semibold sm:self-start">
+                <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                {title}
+              </dt>
+              <dd className="leading-7 text-muted-foreground">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          "Business-first thinking",
-          "Modern architecture",
-          "Clean reusable UI",
-          "Scalable foundations",
-        ].map((item) => (
-          <div key={item} className="rounded-2xl border p-6 text-center font-semibold">
-            {item}
+function Studio() {
+  const urdu = {
+    src: "/projects/kstts-urdu.webp",
+    alt: "KSTTS Digital Solutions home page in Urdu",
+    caption: "",
+  };
+
+  return (
+    <section className="studio-band">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:px-8">
+        <div>
+          <h2 className="text-balance text-3xl font-bold sm:text-5xl">
+            I also run a studio in Pakistan
+          </h2>
+          <p className="mt-5 max-w-lg text-lg leading-8 opacity-85">
+            KSTTS Digital Solutions builds websites, business software, mobile apps and AI
+            automation. We work with businesses in Urdu and English.
+          </p>
+          <a href="https://webs.kstts.com/" className="studio-link mt-8">
+            Visit KSTTS Digital Solutions <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+        <ProjectFrame image={urdu} sizes="(max-width: 1023px) 94vw, 600px" />
+      </div>
+    </section>
+  );
+}
+
+function Stack() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="text-3xl font-bold sm:text-4xl">Tools I use in these projects</h2>
+        <Link href="/skills" className="text-link">
+          All skills <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        {skillGroups.slice(0, 4).map((group) => (
+          <div key={group.title} className="border-t-2 border-[var(--foreground)] pt-4">
+            <h3 className="font-semibold">{group.title}</h3>
+            <p className="mt-2 text-sm leading-7 text-muted-foreground">
+              {group.skills.slice(0, 5).join(", ")}
+            </p>
           </div>
         ))}
       </div>
@@ -286,26 +248,20 @@ function WhyMe() {
 
 function FinalCta() {
   return (
-    <section className="border-t">
-      <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-          Have a project?
-        </p>
-
-        <h2 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
-          Let&apos;s turn the idea into a working product.
-        </h2>
-
-        <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">
-          Tell me what you are building, what is not working, or what you want to automate.
-        </p>
-
-        <Link
-          href="/contact"
-          className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground"
-        >
-          Start a Conversation <ArrowRight className="size-4" />
-        </Link>
+    <section className="border-t bg-[var(--surface-subtle)]">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div>
+          <h2 className="max-w-2xl text-balance text-3xl font-bold sm:text-4xl">
+            Tell me what your business needs to do better.
+          </h2>
+          <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
+            Describe the problem in your own words, in English or Urdu. I will reply with questions
+            and a sensible first step.
+          </p>
+        </div>
+        <Button href="/contact" size="lg">
+          Discuss a project <ArrowRight className="size-4" aria-hidden="true" />
+        </Button>
       </div>
     </section>
   );

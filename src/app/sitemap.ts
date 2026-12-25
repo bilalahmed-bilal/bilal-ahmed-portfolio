@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { portfolioProjects } from "@/data/projects";
 
 const routes = [
   "",
@@ -11,10 +12,10 @@ const routes = [
   "/privacy",
   "/terms",
 ];
-const projects = ["/projects/ksts", "/projects/autoseo", "/projects/uaios"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const projects = portfolioProjects.map(({ slug }) => `/projects/${slug}`);
   return [...routes, ...projects].map((route) => ({
     url: `${base}${route}`,
     changeFrequency: route.startsWith("/projects") ? "monthly" : "weekly",

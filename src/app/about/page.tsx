@@ -3,14 +3,18 @@ import { ArrowRight, BrainCircuit, Code2, Database, ShieldCheck } from "lucide-r
 import { StructuredData } from "@/components/seo/structured-data";
 
 import type { Metadata } from "next";
-import { Reveal } from "@/components/ui/reveal";
+import { pageMetadata } from "@/lib/metadata";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
-  title: "About — Bilal Ahmed",
-  description:
-    "About Bilal Ahmed, a Full-Stack Developer and SaaS Builder focused on modern web products, AI, automation, and business systems.",
+  ...pageMetadata({
+    title: "About",
+    description:
+      "About Bilal Ahmed, a full-stack developer from Pakistan and founder of KSTTS Digital Solutions, who builds SaaS, AI, booking and bilingual websites.",
+    path: "/about",
+    image: "/about/opengraph-image",
+  }),
   alternates: { canonical: "/about" },
-  openGraph: { images: ["/about/opengraph-image"] },
 };
 
 const capabilities: ReadonlyArray<readonly [string, string, typeof Code2]> = [
@@ -52,23 +56,11 @@ export default function AboutPage() {
           },
         }}
       />
-      <Reveal>
-      <section className="border-b bg-grid">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">About</p>
-          <h1 className="mt-3 max-w-4xl text-balance text-4xl font-black tracking-tight sm:text-6xl">
-            I build software around the way businesses actually work.
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
-            I’m Bilal Ahmed, a Full-Stack Developer & SaaS Builder focused on modern web
-            applications, AI-assisted products, automation, booking platforms, APIs, and operational
-            dashboards.
-          </p>
-        </div>
-      </section>
-      </Reveal>
+      <PageHero
+        title="I build software around the way businesses actually work."
+        text="I am Bilal Ahmed, a full-stack developer from Pakistan and the founder of KSTTS Digital Solutions."
+      />
 
-      <Reveal>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr]">
           <article className="rounded-2xl border bg-card p-7 sm:p-9">
@@ -82,9 +74,9 @@ export default function AboutPage() {
                 choose the technology that makes the solution reliable and maintainable.
               </p>
               <p>
-                My current work spans full-stack applications, SaaS foundations, business
-                automation, AI integrations, booking systems, data models, APIs, and responsive
-                interfaces.
+                My recent work includes an AI workspace for creators, a booking platform for
+                transport companies, a car rental product, a bookstore platform and a website in
+                Urdu and English.
               </p>
               <p>
                 I prefer clear architecture, reusable components, structured data, and incremental
@@ -115,7 +107,8 @@ export default function AboutPage() {
                 "SaaS & business platforms",
                 "AI-powered workflows",
                 "PostgreSQL data architecture",
-                "API & third-party integrations",
+                "Urdu and Arabic websites",
+                "SEO and analytics",
               ].map((item) => (
                 <div
                   key={item}
@@ -128,9 +121,7 @@ export default function AboutPage() {
           </aside>
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="border-y bg-muted/30">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -152,9 +143,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <h2 className="text-3xl font-black sm:text-4xl">
           Have a product that needs a technical partner?
@@ -170,7 +159,6 @@ export default function AboutPage() {
           Start a Conversation <ArrowRight className="size-4" />
         </Link>
       </section>
-      </Reveal>
     </main>
   );
 }

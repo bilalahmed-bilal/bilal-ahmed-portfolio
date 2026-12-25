@@ -1,13 +1,22 @@
-import { Bot, Code2, Database, Layers3, Rocket, Workflow, type LucideIcon } from "lucide-react";
-import { portfolioProjects } from "@/data/projects";
+import {
+  Bot,
+  CalendarCheck,
+  Database,
+  Languages,
+  Layers3,
+  LayoutDashboard,
+  Search,
+  ShoppingBag,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
 
 export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   name: "Bilal Ahmed",
   role: "Full-Stack Developer & SaaS Builder",
   intro:
-    "I build modern SaaS platforms, AI-powered applications, business automation systems, and scalable web products.",
-  availability: "Available for selected freelance projects",
+    "Booking platforms, online stores, AI tools and websites in English and Urdu. I take them from the first idea to a working product.",
   upworkUrl: process.env.NEXT_PUBLIC_UPWORK_URL ?? "",
   githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL ?? "",
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
@@ -20,59 +29,136 @@ export type Service = {
   icon: LucideIcon;
 };
 
+/** The home page shows the first six; the services page shows all of them. */
 export const services: Service[] = [
   {
-    title: "Full-Stack Development",
-    text: "Production-ready web applications with modern React, Next.js, TypeScript, APIs, and databases.",
-    icon: Code2,
+    title: "Business websites",
+    text: "Fast websites that explain what you do, work well on phones and lead visitors to contact you.",
+    icon: LayoutDashboard,
   },
   {
-    title: "SaaS Development",
-    text: "Business-focused SaaS foundations, dashboards, multi-tenant patterns, roles, and scalable architecture.",
+    title: "Urdu and English sites",
+    text: "One website in both languages, with a proper right to left layout and pages search engines can read.",
+    icon: Languages,
+  },
+  {
+    title: "Booking platforms",
+    text: "Seats, cars, rooms or appointments, with rules that stop the same slot from being sold twice.",
+    icon: CalendarCheck,
+  },
+  {
+    title: "SaaS products",
+    text: "One system for many customers, each with separate data, roles, packages and its own address.",
     icon: Layers3,
   },
   {
-    title: "AI Integration",
-    text: "Practical AI features that improve workflows, content operations, search, analysis, and automation.",
+    title: "Online stores",
+    text: "Catalogues with search, categories and stock, connected to the way your shop already sells.",
+    icon: ShoppingBag,
+  },
+  {
+    title: "AI features",
+    text: "AI that drafts, reviews or suggests inside your product, while a person keeps the final decision.",
     icon: Bot,
   },
   {
-    title: "Business Automation",
-    text: "Connect business processes, APIs, data, and AI into reliable automated workflows.",
-    icon: Workflow,
+    title: "Mobile apps",
+    text: "Android and iPhone apps built with Expo and React Native, sharing a backend with your website.",
+    icon: Smartphone,
   },
   {
-    title: "API Development",
-    text: "Clean REST APIs, integrations, validation, authentication, and backend service design.",
+    title: "Databases and APIs",
+    text: "PostgreSQL design, access rules and APIs that keep information correct as the business grows.",
     icon: Database,
   },
   {
-    title: "Dashboard Development",
-    text: "Responsive operational dashboards designed around real business workflows and decision making.",
-    icon: Rocket,
+    title: "SEO and analytics",
+    text: "Page titles, structured data, sitemaps, Search Console and Google Analytics with visitor consent.",
+    icon: Search,
   },
 ];
 
-export const stack = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "PostgreSQL",
-  "Supabase",
-  "Prisma",
-  "Tailwind CSS",
-  "REST APIs",
-  "AI APIs",
-  "Git",
-  "Vercel",
-];
+export type SkillGroup = { title: string; skills: string[] };
 
-/**
- * Backward-compatible alias.
- * Canonical project data lives in src/data/projects.ts.
- */
-export const projects = portfolioProjects;
+/** Every item here is used in the code of at least one project on this site. */
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Interface",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Responsive layouts", "Dark mode"],
+  },
+  {
+    title: "Backend",
+    skills: [
+      "Node.js",
+      "REST APIs",
+      "Server Actions",
+      "Zod validation",
+      "Database transactions",
+      "Rate limiting with Redis",
+    ],
+  },
+  {
+    title: "Database",
+    skills: [
+      "PostgreSQL",
+      "Supabase",
+      "Prisma",
+      "Row level security",
+      "SQL migrations",
+      "Exclusion constraints",
+    ],
+  },
+  {
+    title: "AI",
+    skills: [
+      "Claude",
+      "Gemini",
+      "Groq",
+      "Mistral",
+      "Approval workflows",
+      "Output checks",
+      "Usage and cost tracking",
+    ],
+  },
+  {
+    title: "SaaS",
+    skills: [
+      "Multi-tenant data",
+      "Roles and permissions",
+      "Subscription packages",
+      "Subdomains per customer",
+      "Audit logs",
+    ],
+  },
+  {
+    title: "Languages and layout",
+    skills: [
+      "Urdu and Arabic right to left",
+      "Nastaliq and Naskh type",
+      "Language routing",
+      "hreflang",
+    ],
+  },
+  {
+    title: "SEO and analytics",
+    skills: [
+      "Structured data",
+      "Sitemaps",
+      "IndexNow",
+      "Search Console",
+      "Google Analytics 4",
+      "Consent handling",
+    ],
+  },
+  {
+    title: "Mobile",
+    skills: ["React Native", "Expo", "Installable web apps"],
+  },
+  {
+    title: "Testing and release",
+    skills: ["Playwright", "Vitest", "Node test runner", "Git and GitHub", "Vercel"],
+  },
+];
 
 export const developmentProcess = [
   ["01", "Discover", "Understand the business, users, goals, constraints, and success criteria."],

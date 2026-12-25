@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -20,16 +21,21 @@ const mobileNavId = "mobile-navigation";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const wasOpen = useRef(false);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) {
-      triggerRef.current?.focus();
+      // Return focus only after the menu was really open, not on the first page load.
+      if (wasOpen.current) triggerRef.current?.focus();
+      wasOpen.current = false;
       return;
     }
 
+    wasOpen.current = true;
     mobileNavRef.current?.focus();
   }, [open]);
 
@@ -77,12 +83,17 @@ export function SiteHeader() {
             BA
           </span>
 
-          <span className="hidden text-sm font-semibold tracking-tight sm:block">Bilal Ahmed</span>
+          <span className="text-sm font-semibold tracking-tight">Bilal Ahmed</span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
           {navItems.map(([label, href]) => (
-            <Link key={href} href={href} className="nav-link">
+            <Link
+              key={href}
+              href={href}
+              className="nav-link"
+              aria-current={isCurrent(pathname, href) ? "page" : undefined}
+            >
               {label}
             </Link>
           ))}
@@ -122,7 +133,13 @@ export function SiteHeader() {
             aria-label="Mobile navigation"
           >
             {navItems.map(([label, href]) => (
-              <Link key={href} href={href} className="mobile-nav-link" onClick={closeMenu}>
+              <Link
+                key={href}
+                href={href}
+                className="mobile-nav-link"
+                aria-current={isCurrent(pathname, href) ? "page" : undefined}
+                onClick={closeMenu}
+              >
                 {label}
               </Link>
             ))}
@@ -135,6 +152,10 @@ export function SiteHeader() {
       )}
     </header>
   );
+}
+
+function isCurrent(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
 function ThemeToggle() {

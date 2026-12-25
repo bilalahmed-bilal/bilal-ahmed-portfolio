@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../", import.meta.url));
 const checks = [
   ["layout metadata", "src/app/layout.tsx"],
   ["homepage metadata", "src/app/page.tsx"],
@@ -31,15 +32,23 @@ const requiredCanonicalRoutes = [
   "/skills",
   "/process",
   "/contact",
-  "/projects/ksts",
-  "/projects/autoseo",
-  "/projects/uaios",
 ];
 for (const route of requiredCanonicalRoutes) {
   const file = route === "/" ? "src/app/page.tsx" : `src/app${route}/page.tsx`;
   const content = fs.readFileSync(path.join(root, file), "utf8");
   const ok = content.includes(`canonical: "${route}"`);
   console.log(`${ok ? "PASS" : "FAIL"} canonical ${route}`);
+  failed ||= !ok;
+}
+const projectSlugs = [
+  ...fs
+    .readFileSync(path.join(root, "src/data/projects.ts"), "utf8")
+    .matchAll(/^ {4}slug: "([^"]+)"/gm),
+].map((match) => match[1]);
+const studies = fs.readFileSync(path.join(root, "src/data/case-studies.ts"), "utf8");
+for (const slug of projectSlugs) {
+  const ok = studies.includes(`slug: "${slug}"`);
+  console.log(`${ok ? "PASS" : "FAIL"} case study for ${slug}`);
   failed ||= !ok;
 }
 process.exitCode = failed ? 1 : 0;

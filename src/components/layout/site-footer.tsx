@@ -14,7 +14,7 @@ const links = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-[var(--border)] bg-[var(--surface-subtle)]">
+    <footer className="border-t border-[var(--border)] bg-[var(--surface-subtle)]">
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div className="max-w-md">
@@ -26,8 +26,8 @@ export function SiteFooter() {
             </Link>
 
             <p className="mt-5 text-sm leading-7 text-[var(--muted-foreground)]">
-              Full-Stack Developer & SaaS Builder focused on modern web platforms, AI-powered
-              products, automation, and business systems.
+              Full-stack developer in Pakistan. Booking platforms, SaaS products, AI tools and
+              websites in English and Urdu.
             </p>
 
             <div className="mt-6 flex items-center gap-2">
@@ -54,7 +54,7 @@ export function SiteFooter() {
           <div>
             <h2 className="footer-heading">Navigation</h2>
 
-            <div className="mt-4 grid gap-3">
+            <div className="mt-2 grid lg:mt-4 lg:gap-3">
               {links.map(([label, href]) => (
                 <Link key={href} href={href} className="footer-link">
                   {label}
@@ -67,7 +67,7 @@ export function SiteFooter() {
             <h2 className="footer-heading">Work With Me</h2>
 
             <p className="mt-4 text-sm leading-6 text-[var(--muted-foreground)]">
-              Have a SaaS, AI, automation, or full-stack project in mind?
+              Have a website, platform or AI idea in mind?
             </p>
 
             <Link href="/contact" className="footer-cta mt-5 inline-flex">

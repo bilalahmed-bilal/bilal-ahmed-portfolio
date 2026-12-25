@@ -5,7 +5,16 @@ import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import "./globals.css";
+
+const bodyFont = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+
+const headingFont = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -18,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Bilal Ahmed",
   },
   description:
-    "Bilal Ahmed builds modern SaaS platforms, AI-powered applications, business automation systems, booking platforms, APIs, and dashboards.",
+    "Bilal Ahmed is a full-stack developer in Pakistan and founder of KSTTS. He builds booking platforms, SaaS products, AI tools and websites in English and Urdu.",
   keywords: [
     "Full-Stack Developer",
     "Next.js Developer",
@@ -28,10 +37,12 @@ export const metadata: Metadata = {
     "AI Integration",
     "Business Automation",
     "PostgreSQL",
+    "Urdu Website Developer",
+    "Web Developer in Pakistan",
   ],
   openGraph: {
     title: "Bilal Ahmed — Full-Stack Developer & SaaS Builder",
-    description: "Modern SaaS, AI, automation, booking, API, and business-system development.",
+    description: "Booking platforms, SaaS products, AI tools and websites in English and Urdu.",
     type: "website",
     url: "/",
     images: [{ url: "/opengraph-image" }],
@@ -40,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Bilal Ahmed — Full-Stack Developer & SaaS Builder",
-    description: "Modern SaaS, AI, automation, booking, API, and business-system development.",
+    description: "Booking platforms, SaaS products, AI tools and websites in English and Urdu.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -57,7 +68,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${bodyFont.variable} ${headingFont.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <SiteShell>
           <StructuredData
@@ -69,6 +84,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   "@id": `${siteUrl}/#person`,
                   name: "Bilal Ahmed",
                   jobTitle: "Full-Stack Developer & SaaS Builder",
+                  knowsAbout: [
+                    "Next.js",
+                    "TypeScript",
+                    "PostgreSQL",
+                    "SaaS development",
+                    "AI integration",
+                    "Urdu and English websites",
+                  ],
+                  homeLocation: { "@type": "Country", name: "Pakistan" },
                   url: siteUrl,
                   worksFor: {
                     "@type": "Organization",

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "This portfolio uses information you voluntarily submit through the project enquiry form only to respond to your enquiry. Do not submit passwords, paym",
+  ...pageMetadata({
+    title: "Privacy Policy",
+    description:
+      "How Bilal Ahmed's portfolio uses the details you send through the project enquiry form, and what you should not include in a message.",
+    path: "/privacy",
+  }),
   alternates: { canonical: "/privacy" },
-  robots: { index: true, follow: true },
 };
 
 export default function PrivacyPage() {

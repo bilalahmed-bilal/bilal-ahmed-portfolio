@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Terms of Use",
-  description:
-    "This portfolio presents Bilal Ahmed’s work, capabilities, and project information for informational and professional purposes. Project descriptions di",
+  ...pageMetadata({
+    title: "Terms of Use",
+    description:
+      "The terms for using Bilal Ahmed's portfolio website and how to read the project information, statuses and screenshots shown on it.",
+    path: "/terms",
+  }),
   alternates: { canonical: "/terms" },
-  robots: { index: true, follow: true },
 };
 
 export default function TermsofPage() {

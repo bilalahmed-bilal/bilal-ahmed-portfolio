@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
 import { developmentProcess } from "@/data/site";
-import { Reveal } from "@/components/ui/reveal";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
-  title: "Development Process | From Idea to Production",
-  description:
-    "A structured development process covering discovery, architecture, development, testing, deployment, and continuous improvement.",
+  ...pageMetadata({
+    title: "How a Project Runs, Step by Step",
+    description:
+      "The seven steps Bilal Ahmed follows to build a website or platform: discover, plan, architect, build, test, deploy and improve.",
+    path: "/process",
+    image: "/process/opengraph-image",
+  }),
   alternates: { canonical: "/process" },
-  openGraph: { images: ["/process/opengraph-image"] },
 };
 
 const principles = [
@@ -25,24 +29,11 @@ const principles = [
 export default function ProcessPage() {
   return (
     <main id="main-content">
-      <Reveal>
-      <section className="border-b bg-grid">
-        <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Process</p>
+      <PageHero
+        title="How a project runs"
+        text="Seven steps, so you know what happens next and what I need from you."
+      />
 
-          <h1 className="mx-auto mt-3 max-w-4xl text-balance text-4xl font-black tracking-tight sm:text-6xl">
-            A clear path from idea to production.
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Good engineering starts with clarity. Each stage exists to reduce risk and keep
-            technical work aligned with the business outcome.
-          </p>
-        </div>
-      </section>
-      </Reveal>
-
-      <Reveal>
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="space-y-4">
           {developmentProcess.map(([number, title, text]) => (
@@ -59,9 +50,7 @@ export default function ProcessPage() {
           ))}
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="border-y bg-muted/30">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <h2 className="text-center text-3xl font-black">Working principles</h2>
@@ -79,9 +68,7 @@ export default function ProcessPage() {
           </div>
         </div>
       </section>
-      </Reveal>
 
-      <Reveal>
       <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
         <h2 className="text-3xl font-black">Ready to define the first milestone?</h2>
 
@@ -92,7 +79,6 @@ export default function ProcessPage() {
           Start a Conversation <ArrowRight className="size-4" />
         </Link>
       </section>
-      </Reveal>
     </main>
   );
 }

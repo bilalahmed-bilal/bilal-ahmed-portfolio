@@ -4,14 +4,18 @@ import { site } from "@/data/site";
 import { StructuredData } from "@/components/seo/structured-data";
 
 import type { Metadata } from "next";
-import { Reveal } from "@/components/ui/reveal";
+import { pageMetadata } from "@/lib/metadata";
+import { PageHero } from "@/components/ui/page-hero";
 
 export const metadata: Metadata = {
-  title: "Contact Bilal Ahmed | Hire a Full-Stack Developer",
-  description:
-    "Discuss your SaaS, AI, automation, booking platform, API, dashboard, or custom web development project with Bilal Ahmed.",
+  ...pageMetadata({
+    title: "Hire a Full-Stack Developer",
+    description:
+      "Tell Bilal Ahmed about your website, SaaS, booking platform, online store or AI project. Write in English or Urdu to start the conversation.",
+    path: "/contact",
+    image: "/contact/opengraph-image",
+  }),
   alternates: { canonical: "/contact" },
-  openGraph: { images: ["/contact/opengraph-image"] },
 };
 
 export default function ContactPage() {
@@ -31,23 +35,11 @@ export default function ContactPage() {
         }}
       />
 
-      <Reveal>
-      <section className="border-b bg-grid">
-        <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Contact</p>
+      <PageHero
+        title="Tell me about your project"
+        text="A short description is enough to begin. English and Urdu are both fine."
+      />
 
-          <h1 className="mx-auto mt-3 max-w-4xl text-4xl font-black tracking-tight sm:text-6xl">
-            Have a product, problem, or workflow to build?
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Share the context and I&apos;ll help turn it into a practical technical plan.
-          </p>
-        </div>
-      </section>
-      </Reveal>
-
-      <Reveal>
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-8">
         <aside className="rounded-2xl border bg-card p-7 sm:p-8">
           <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -104,15 +96,10 @@ export default function ContactPage() {
               </a>
             )}
           </div>
-
-          <p className="mt-7 rounded-xl bg-muted/60 p-4 text-xs leading-5 text-muted-foreground">
-            Profile and social URLs are placeholders until the real production links are supplied.
-          </p>
         </aside>
 
         <ContactForm />
       </section>
-      </Reveal>
     </main>
   );
 }
