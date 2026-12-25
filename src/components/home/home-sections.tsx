@@ -35,13 +35,27 @@ function Hero() {
     <section className="page-hero overflow-hidden">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:px-8 lg:py-24">
         <div>
-          <p className="text-base font-medium text-[var(--muted-strong)]">
-            Bilal Ahmed, full-stack developer and founder of KSTTS
-          </p>
-          <h1 className="mt-4 text-balance text-[2.6rem] font-bold leading-[1.04] sm:text-6xl xl:text-7xl">
-            I build software for the way businesses work.
+          <h1 className="font-bold">
+            <span className="block text-5xl leading-[1.04] sm:text-6xl xl:text-7xl">
+              {site.name}
+            </span>{" "}
+            <span className="mt-3 block text-balance text-[1.9rem] leading-[1.12] text-primary sm:text-4xl xl:text-5xl">
+              {site.role}
+            </span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">{site.intro}</p>
+          <p className="mt-6 text-balance text-xl font-semibold leading-8 sm:text-2xl">
+            I build software for the way businesses work.
+          </p>
+          <p className="mt-3 max-w-xl text-lg leading-8 text-muted-foreground">{site.intro}</p>
+          <p className="mt-3 text-base text-[var(--muted-strong)]">
+            Founder of{" "}
+            <a
+              href="https://webs.kstts.com/"
+              className="font-medium text-primary underline underline-offset-4"
+            >
+              KSTTS Digital Solutions
+            </a>
+          </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/projects" size="lg">
               See my work <ArrowRight className="size-4" aria-hidden="true" />
