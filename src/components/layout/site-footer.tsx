@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
+import { CookieSettingsButton } from "@/components/analytics/analytics-consent";
 import { Container } from "@/components/ui/container";
 import { site } from "@/data/site";
 
@@ -86,7 +87,9 @@ export function SiteFooter() {
             </a>
           </p>
 
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-x-4">
+            {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && <CookieSettingsButton />}
+
             <Link href="/privacy" className="footer-link">
               Privacy
             </Link>

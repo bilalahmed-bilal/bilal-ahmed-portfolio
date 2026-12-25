@@ -38,25 +38,20 @@ export default function PrivacyPage() {
         <section>
           <h2>Google Analytics</h2>
           <p>
-            This website uses Google Analytics to understand how it is used, such as which pages are
-            opened, the type of device and the approximate location. Google Analytics starts when a
-            page opens and stores cookies in your browser.
+            With your permission, this website uses Google Analytics to understand how it is used,
+            such as which pages are opened, the type of device and the approximate location. It does
+            not load and sets no cookies until you choose Accept. Advertising features are switched
+            off.
           </p>
           <p>
-            After an enquiry is sent, Analytics also records the project type and budget you
-            selected. Your name, email address and message are not sent to it.
+            If you accepted and then send an enquiry, Analytics also records the project type and
+            budget you selected. Your name, email address and message are not sent to it.
           </p>
           <p>
-            You can block or delete cookies in your browser settings, or install{" "}
-            <a
-              href="https://tools.google.com/dlpage/gaoptout"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLink}
-            >
-              Google&apos;s opt-out add-on
-            </a>
-            . The website works without them. Google explains its own use of data in its{" "}
+            You can change your mind at any time through Cookie settings at the bottom of every
+            page. Choosing Reject stops Analytics and removes its cookies from your browser. Your
+            choice is saved in your browser, and you are asked again after about six months. Google
+            explains its own use of data in its{" "}
             <a
               href="https://policies.google.com/privacy"
               target="_blank"

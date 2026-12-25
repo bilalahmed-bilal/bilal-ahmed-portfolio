@@ -1,4 +1,4 @@
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { AnalyticsConsent } from "@/components/analytics/analytics-consent";
 import { StructuredData } from "@/components/seo/structured-data";
 import { SiteShell } from "@/components/layout/site-shell";
 import type { Metadata, Viewport } from "next";
@@ -134,7 +134,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </ThemeProvider>
         </SiteShell>
 
-        {googleAnalyticsId ? <GoogleAnalytics gaId={googleAnalyticsId} /> : null}
+        {googleAnalyticsId ? <AnalyticsConsent measurementId={googleAnalyticsId} /> : null}
       </body>
     </html>
   );

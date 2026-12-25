@@ -215,6 +215,44 @@ h3 {
   background: var(--muted);
 }
 
+.cookie-notice {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: 27rem;
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shot-shadow);
+  /* A system font keeps the notice still while the web fonts load. */
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cookie-notice h2 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+/* Accept and Reject look the same on purpose, so neither choice is pushed. */
+.cookie-button {
+  min-height: 44px;
+  border: 1px solid var(--primary);
+  border-radius: 0.6rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cookie-button:hover {
+  background: var(--primary-hover);
+}
+
 .shot-empty {
   display: flex;
   aspect-ratio: 1440 / 900;
